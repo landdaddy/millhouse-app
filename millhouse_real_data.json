@@ -1,0 +1,1177 @@
+{
+  "clients": [
+    {
+      "id": "19e9660a10bg9vqpx",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Richard & Victoria Dillenburg",
+      "email": "richdillenburg@gmail.com",
+      "phone": "480-529-6441",
+      "address": "25818 S Cedarcrest Dr, Chandler, AZ 85248",
+      "notes": "Building custom home on acreage in Queen Creek. Two-story with garage, balcony, loft. Open-book contract \u2014 fixed $50k contractor fee. Bank: Mountain America Credit Union. Very detail-oriented.",
+      "portal": true
+    },
+    {
+      "id": "19e9660a10cypxi83",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Tyler & Shelbie Fairbank",
+      "email": "tyler@pandtelectricaz.com",
+      "phone": "480-235-9508",
+      "address": "Eloy, AZ (building on vacant lot)",
+      "notes": "Tyler owns P&T Electric \u2014 useful trade connection. Acreage build near La Palma & Cornman Rd. Needs well ($44k), septic, ED2 power connection. Active bidding phase.",
+      "portal": true
+    },
+    {
+      "id": "19e9660a10c9m3w9c",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Robert Henley",
+      "email": "",
+      "phone": "520-559-1921",
+      "address": "2179 N St Francis Pl, Casa Grande, AZ 85122",
+      "notes": "Build address: 6618 W Appaloosa Trl. Consulting + earthwork phase. Two invoices paid totaling $31,000. Cost of work spreadsheet in iCloud (needs download).",
+      "portal": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "19e9660a10cg7nbjo",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Dillenburg Residence",
+      "clientId": "19e9660a10bg9vqpx",
+      "address": "6603 W Skyline Dr, Queen Creek, AZ 85142",
+      "sqft": 3869,
+      "specLevel": "premium",
+      "stories": 2,
+      "lotType": "acreage",
+      "status": "active",
+      "phase": "framing",
+      "phaseIndex": 5,
+      "startDate": "2026-03-16",
+      "estCompleteDate": "2026-10-16",
+      "contractAmount": 743986.87,
+      "budgetTotal": 712938.4,
+      "budgetSpent": 47869.05,
+      "notes": "Open-book fixed-fee contract. Contractor fee: $50,000 flat. ROC 358733. Bank: Mountain America Credit Union (MACU). Pinal County \u2014 APN 509-10-019A. Two-story with detached garage, 2nd floor balcony/loft. Approved plans from Willis Custom Home.",
+      "color": "#c4933a",
+      "features": [
+        "detached_garage"
+      ],
+      "bank": "Mountain America Credit Union"
+    },
+    {
+      "id": "19e9660a10c6vva6v",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Fairbank Residence",
+      "clientId": "19e9660a10cypxi83",
+      "address": "E Cornman Rd & N La Palma Rd, Eloy, AZ",
+      "sqft": 3903,
+      "specLevel": "premium",
+      "stories": 1,
+      "lotType": "acreage",
+      "status": "active",
+      "phase": "pre",
+      "phaseIndex": 0,
+      "startDate": "2026-07-01",
+      "estCompleteDate": "2027-04-01",
+      "contractAmount": 729000.03,
+      "budgetTotal": 662727.3,
+      "budgetSpent": 0,
+      "notes": "Acreage build \u2014 needs well (Granillo, $44k), septic, ED2 power. Tyler owns P&T Electric (ROC 312992) \u2014 using them for electrical. Cabinet design complete (Dwelling Cabinetry). Active bidding. APN: 401-48-079D.",
+      "color": "#5a3e28",
+      "features": [
+        "covered_patio"
+      ],
+      "bank": ""
+    },
+    {
+      "id": "19e9660a10cdiombr",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Henley Residence",
+      "clientId": "19e9660a10c9m3w9c",
+      "address": "6618 W Appaloosa Trl, Casa Grande, AZ",
+      "sqft": 0,
+      "specLevel": "standard",
+      "stories": 1,
+      "lotType": "acreage",
+      "status": "active",
+      "phase": "site",
+      "phaseIndex": 3,
+      "startDate": "2026-01-24",
+      "estCompleteDate": "",
+      "contractAmount": 0,
+      "budgetTotal": 0,
+      "budgetSpent": 31000,
+      "notes": "Consulting + earthwork phase. Building permit issued. Has flood use permit, elevation certificate, dust permit. Approved building plans on file. Cost of Work spreadsheet in iCloud (sync needed). Earthwork subcontract executed.",
+      "color": "#8a7a6a",
+      "features": [],
+      "bank": ""
+    }
+  ],
+  "subs": [
+    {
+      "id": "19e9660a10c562djg",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "All About Roofing LLC",
+      "trade": "Roofing",
+      "contact": "Travis Heitz",
+      "phone": "(623) 692-8426",
+      "email": "travis@allaboutroofing.com",
+      "rating": 5,
+      "notes": "ROC 326516 & 334085. Surprise, AZ. Used on Dillenburg ($33,993) and Fairbank ($22,140). Shingle, metal, flat, and tile. 50% deposit required.",
+      "activeProjects": [
+        "19e9660a10cg7nbjo",
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10clbgwe1",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Central Valley Contractors LLC",
+      "trade": "HVAC",
+      "contact": "Jose",
+      "phone": "(480) 620-5636",
+      "email": "jose.centralvalleycontractors@gmail.com",
+      "rating": 5,
+      "notes": "ROC 351023 & 358520. San Tan Valley. Used on Dillenburg ($29,500) and Fairbank ($15,840). Trane equipment. 10-year parts warranty.",
+      "activeProjects": [
+        "19e9660a10cg7nbjo",
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cnm7t0z",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "San Tan Plumbing Solutions LLC",
+      "trade": "Plumbing",
+      "contact": "San Tan Plumbing",
+      "phone": "(480) 457-8992",
+      "email": "",
+      "rating": 5,
+      "notes": "ROC 293983. Queen Creek. Used on Dillenburg ($34,925) and Fairbank ($26,980). Wirsbo Aquapex, ABS drain. Draw schedule: 3 draws. Provide tankless water heater and soft water loop.",
+      "activeProjects": [
+        "19e9660a10cg7nbjo",
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10ctngawe",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Gilbert Concrete (Stuart Turley)",
+      "trade": "Foundation",
+      "contact": "Stuart Turley",
+      "phone": "(480) 369-3026",
+      "email": "",
+      "rating": 5,
+      "notes": "Gilbert, AZ. Used on Dillenburg ($38,293) and Fairbank ($31,503). 3000 psi flatwork. No pumps or hard dig included.",
+      "activeProjects": [
+        "19e9660a10cg7nbjo",
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cdokwtm",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "E-P General Construction LLC",
+      "trade": "Framing",
+      "contact": "E-P General",
+      "phone": "(480) 578-6724",
+      "email": "",
+      "rating": 4,
+      "notes": "ROC 322156. Queen Creek. Used on Fairbank ($74,205.64). Lumber + truss + labor package. Pay truss 4 wks early, lumber 1 wk early.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10ceavn6f",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Spray Foam Arizona",
+      "trade": "Insulation",
+      "contact": "Spray Foam AZ",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "Valley Farms, AZ. Dillenburg thermal barrier $14,538. Open cell spray foam. Lifetime warranty included.",
+      "activeProjects": [
+        "19e9660a10cg7nbjo"
+      ]
+    },
+    {
+      "id": "19e9660a10cyxxc0r",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Tightseal Insulation",
+      "trade": "Insulation",
+      "contact": "Johnny Anasani",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "Fairbank thermal barrier $8,615.84. Open cell spray foam, R23 roof deck, R15 walls.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cl83wci",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Ouellette Brothers Interiors LLC",
+      "trade": "Drywall",
+      "contact": "Ouellette Brothers",
+      "phone": "480-486-5747",
+      "email": "Ouellettebrothersllc@gmail.com",
+      "rating": 5,
+      "notes": "ROC 233145. Fairbank drywall $27,318.50. Interior walls, ceilings, garage, porch/patio ceilings. Standard tape & finish.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cl9dja0",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "P and T Electric LLC",
+      "trade": "Electrical",
+      "contact": "Tyler Fairbank",
+      "phone": "480-235-9508",
+      "email": "tyler@pandtelectricaz.com",
+      "rating": 5,
+      "notes": "ROC 312992. San Tan Valley. OWNER-OPERATED \u2014 Tyler Fairbank owns this company. Fairbank electrical $16,813. 400A main, 200A sub. 42 can lights.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cn6mrji",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Creative Concepts Plus LLC",
+      "trade": "Finish Carpentry",
+      "contact": "Dustin Dickinson",
+      "phone": "253-820-8434",
+      "email": "finishpros67@yahoo.com",
+      "rating": 5,
+      "notes": "Gilbert, AZ. Dillenburg finish carpentry $17,162.50. Fairbank flooring $16,250. Casings, baseboards, closet systems, door hanging.",
+      "activeProjects": [
+        "19e9660a10cg7nbjo",
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cctusbs",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Straight Line Painting (Mike Dowdy)",
+      "trade": "Painting",
+      "contact": "Mike Dowdy",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "Fairbank paint $18,627.35. Interior $3.75/sqft, garage $2.50/sqft, exterior full prep/prime/paint $6,200.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cu2524b",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Dwelling Cabinetry & Flooring",
+      "trade": "Cabinets",
+      "contact": "Dwelling Cabinetry",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "12814 N Scottsdale Rd, Scottsdale. Canyon Creek - Katana builder line. Fairbank $51,557 (kitchen, laundry, master bath, butler's pantry, 2 baths). 100% payment due at order. Cabinets only \u2014 no hardware/install.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cjisuft",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Premium Garage Doors LLC",
+      "trade": "Garage Doors",
+      "contact": "Premium Garage Doors",
+      "phone": "(480) 868-0575",
+      "email": "",
+      "rating": 4,
+      "notes": "ROC 330458. San Tan Valley. Fairbank $4,700 (18x8 Classica 1000 + LiftMaster 1HP opener with MyQ wifi). Quote valid 30 days.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10c44t1z8",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "I Dig It LLC",
+      "trade": "Concrete",
+      "contact": "I Dig It",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "Fairbank earthwork $32,139 (overexcavate 2ft, re-compact, pad to 10\" above grade, fill dirt included). Trenching $10,285. On-site water by GC.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10c29p72i",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Silverstone Stucco",
+      "trade": "Masonry",
+      "contact": "Silverstone Stucco",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "ROC 326000. Mesa, AZ. Fairbank exterior cladding: Texture/Lace Monterrey $12,900, Synthetic Sandblast $14,700, Siding Sandfinish $9,800. Does not include columns, beams, or interior stucco.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10c501kkx",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Granillo Construction Inc.",
+      "trade": "Other",
+      "contact": "Granillo Construction",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "Florence, AZ. Fairbank well $44,000 \u2014 460ft well, 1.5HP pump/motor, 2500 gal storage tank, 86 gal pressure tank. ADWR & Pinal County permits included.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10cjtj944",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Branham's Exterminating Company",
+      "trade": "Other",
+      "contact": "Branham's",
+      "phone": "(520) 316-0502",
+      "email": "",
+      "rating": 5,
+      "notes": "Casa Grande. Fairbank termite pre-treat $1,288 (3,903 sqft @ $0.33/sqft, Dominion PT, 3-year warranty).",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10czwmfc1",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "ABC Glass",
+      "trade": "Glass",
+      "contact": "ABC Glass",
+      "phone": "",
+      "email": "",
+      "rating": 4,
+      "notes": "ROC 161673-K65. Phoenix. Fairbank master shower glass $4,063 (90\u00b0 enclosure, 1/2\" clear tempered, CRL hardware matte black). 1-year workmanship warranty.",
+      "activeProjects": [
+        "19e9660a10c6vva6v"
+      ]
+    },
+    {
+      "id": "19e9660a10chve2na",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "name": "Arizona Building Supply (Patty Halloran)",
+      "trade": "Other",
+      "contact": "Patty Halloran",
+      "phone": "",
+      "email": "patty.halloran@randk.com",
+      "rating": 5,
+      "notes": "Chandler & Gilbert locations. Dillenburg windows $25,657.26 (Andersen 100 Series, black, dual pane). Fairbank windows $13,506.10 (Milgard V250, black). Key supplier contact.",
+      "activeProjects": [
+        "19e9660a10cg7nbjo",
+        "19e9660a10c6vva6v"
+      ]
+    }
+  ],
+  "cos": [
+    {
+      "id": "19e9660a10c3rsze1",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "number": 1,
+      "date": "2026-03-16",
+      "description": "Contractor Fee \u2014 Draw 1 (Invoice 4-2)",
+      "amount": 14037.6,
+      "status": "approved",
+      "invoiceRef": "Invoice 4-2"
+    },
+    {
+      "id": "19e9660a10c92syfm",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "number": 2,
+      "date": "2026-05-01",
+      "description": "San Tan Plumbing \u2014 Draw 1 (Soil rough-in)",
+      "amount": 15000.0,
+      "status": "approved",
+      "invoiceRef": "STP Invoice 33448"
+    },
+    {
+      "id": "19e9660a10c9w08bd",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "number": 3,
+      "date": "2026-05-05",
+      "description": "Grand Entry Doors \u2014 Front door (Miranda 6 Lite Arch, Mahogany)",
+      "amount": 5600.0,
+      "status": "approved",
+      "invoiceRef": "Grand Entry Doors QB SW H KELLEY"
+    },
+    {
+      "id": "19e9660a10clotgp0",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "number": 4,
+      "date": "2026-05-04",
+      "description": "Sill Plate Gaskets \u2014 Conservation Technology (6 rolls EPDM)",
+      "amount": 611.65,
+      "status": "approved",
+      "invoiceRef": "Conservation Technology Order 458188"
+    },
+    {
+      "id": "19e9660a10chtww81",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "number": 5,
+      "date": "2026-05-13",
+      "description": "Exterior Doors \u2014 Arizona Building Supply (LR + MBR patio, Therma-Tru)",
+      "amount": 7120.6,
+      "status": "approved",
+      "invoiceRef": "ABS Quote 2822581"
+    },
+    {
+      "id": "19e9660a10c9qiow9",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "number": 6,
+      "date": "2026-05-13",
+      "description": "Two Exterior Utility Doors \u2014 Discount Door & Trim (garage flush + side vent)",
+      "amount": 1747.52,
+      "status": "approved",
+      "invoiceRef": "Discount Door Quotation 165461"
+    },
+    {
+      "id": "19e9660a10c24j73m",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "number": 7,
+      "date": "2026-06-01",
+      "description": "Roofing \u2014 All About Roofing LLC (shingle + metal + flat, full canopy)",
+      "amount": 33993.0,
+      "status": "pending",
+      "invoiceRef": "All About Roofing Bid 12/23/2025"
+    },
+    {
+      "id": "19e9660a10c5p8vof",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "number": 1,
+      "date": "2026-01-24",
+      "description": "Invoice 205 \u2014 Consulting Fee + Earthwork 50% down",
+      "amount": 15500.0,
+      "status": "approved",
+      "invoiceRef": "Invoice 205"
+    },
+    {
+      "id": "19e9660a10chv5025",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "number": 2,
+      "date": "2026-02-16",
+      "description": "Invoice 206 \u2014 Consulting Fee + Earthwork 50% remaining",
+      "amount": 15500.0,
+      "status": "approved",
+      "invoiceRef": "Invoice 206"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "19e9660a10c2y6g9h",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Confirm roofing start date with Travis (All About Roofing)",
+      "due": "2026-06-10",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10cgjqw2x",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Collect Drywall bid \u2014 follow up (bid not yet readable, likely scanned)",
+      "due": "2026-06-12",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10ciez5wg",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Collect signed Framework sub agreement",
+      "due": "2026-06-10",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10c9ktqir",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Submit plumbing Draw 2 ($15,000) when top-out complete",
+      "due": "2026-07-01",
+      "phase": "mep_rough"
+    },
+    {
+      "id": "19e9660a10c7gej85",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Order windows \u2014 confirm Andersen 100 Series order with Patty at ABS",
+      "due": "2026-06-15",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10ch5izao",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Schedule framing inspection with Pinal County",
+      "due": "2026-06-20",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10cksao5c",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": true,
+      "text": "Plumbing rough-in Draw 1 paid ($15,000 \u2014 Invoice 33448)",
+      "due": "2026-05-01",
+      "phase": "foundation"
+    },
+    {
+      "id": "19e9660a10cg4p0t7",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": true,
+      "text": "Entry door ordered \u2014 Grand Entry Doors (Invoice paid $5,600)",
+      "due": "2026-05-05",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10cfpnlyr",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": true,
+      "text": "Sill plate gaskets ordered \u2014 Conservation Technology ($611.65)",
+      "due": "2026-05-04",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10cz054q3",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Cabinetry: collect final bid (current budget $35,000 \u2014 confirm with vendor)",
+      "due": "2026-06-30",
+      "phase": "drywall"
+    },
+    {
+      "id": "19e9660a10ci5xgfd",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Countertop: confirm $30,000 allowance or get real bid",
+      "due": "2026-06-30",
+      "phase": "drywall"
+    },
+    {
+      "id": "19e9660a10ckeu7nl",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "done": false,
+      "text": "Approve or reject roofing CO #7 ($33,993 \u2014 All About Roofing)",
+      "due": "2026-06-08",
+      "phase": "framing"
+    },
+    {
+      "id": "19e9660a10ckjolaa",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Finalize roofing selection \u2014 tile ($22,140) vs shingle ($17,856)",
+      "due": "2026-06-15",
+      "phase": "pre"
+    },
+    {
+      "id": "19e9660a10cfxi9dk",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Finalize exterior cladding \u2014 Monterrey ($12,900) vs Sandblast ($14,700) vs Sandfinish ($9,800)",
+      "due": "2026-06-15",
+      "phase": "pre"
+    },
+    {
+      "id": "19e9660a10c36t0ke",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Confirm bifold door selection \u2014 Phoenix Folding Door ($7,594.79)",
+      "due": "2026-06-20",
+      "phase": "pre"
+    },
+    {
+      "id": "19e9660a10cxrwb9r",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Order cabinetry \u2014 Dwelling Cabinetry ($51,557 \u2014 100% due at order)",
+      "due": "2026-07-15",
+      "phase": "design"
+    },
+    {
+      "id": "19e9660a10cvucgns",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Confirm ED2 power connection quote ($17,108.22) \u2014 start process early",
+      "due": "2026-06-20",
+      "phase": "pre"
+    },
+    {
+      "id": "19e9660a10ck37c4q",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Confirm Granillo well contract ($44,000) and schedule drill date",
+      "due": "2026-07-01",
+      "phase": "pre"
+    },
+    {
+      "id": "19e9660a10cig5dat",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Collect septic bid (Fairbank | Septic.pdf was blank \u2014 need real number)",
+      "due": "2026-06-15",
+      "phase": "pre"
+    },
+    {
+      "id": "19e9660a10chtg1kw",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "done": false,
+      "text": "Submit permit application \u2014 $12,000 budgeted",
+      "due": "2026-06-30",
+      "phase": "pre"
+    },
+    {
+      "id": "19e9660a10czbbydm",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "done": false,
+      "text": "Download Henley Cost of Work.xlsx from iCloud (needs local sync)",
+      "due": "2026-06-05",
+      "phase": "site"
+    },
+    {
+      "id": "19e9660a10ca06s5q",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "done": false,
+      "text": "Download Invoice 207 from iCloud and record in app",
+      "due": "2026-06-05",
+      "phase": "site"
+    },
+    {
+      "id": "19e9660a10cyzkfso",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "done": false,
+      "text": "Download Consulting Agreement from iCloud \u2014 review scope",
+      "due": "2026-06-07",
+      "phase": "site"
+    },
+    {
+      "id": "19e9660a10chip7g2",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "done": true,
+      "text": "Invoice 205 paid \u2014 Consulting + Earthwork 50% ($15,500)",
+      "due": "2026-01-24",
+      "phase": "site"
+    },
+    {
+      "id": "19e9660a10c5dj4dp",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "done": true,
+      "text": "Invoice 206 paid \u2014 Consulting + Earthwork 50% ($15,500)",
+      "due": "2026-02-16",
+      "phase": "site"
+    }
+  ],
+  "selections": [
+    {
+      "id": "19e9660a10czalk99",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Windows",
+      "item": "All windows",
+      "value": "Andersen 100 Series, Black ext/int, Dual Pane Low-E SmartSun, Argon \u2014 $25,657.26",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cn7jh62",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Doors",
+      "item": "Front entry door",
+      "value": "Grand Entry Doors \u2014 Miranda 6 Lite Arch Double, 6x8, Mahogany, Flat Black hardware \u2014 $5,600",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10c5zinzu",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Doors",
+      "item": "LR exterior door",
+      "value": "Therma-Tru Smooth-Star 6/0x8/0 Dbl, Full Lite Flush Blinds Low-E, Black hinges \u2014 $4,508.37",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cdhrqun",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Doors",
+      "item": "MBR exterior door",
+      "value": "Therma-Tru Smooth-Star 3/0x8/0 Single, Full Lite Flush Blinds Low-E, Outswing \u2014 $2,066.51",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cvkokjk",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "HVAC",
+      "item": "HVAC system",
+      "value": "Trane M#5TTR4060A10000B x2 units \u2014 $29,500 (Central Valley Contractors)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cesplad",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Roofing",
+      "item": "Roofing system",
+      "value": "Owens Corning Oakridge shingles + standing seam metal + mod bit flat \u2014 $33,993 (All About Roofing)",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10c2cswmo",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Flooring",
+      "item": "Flooring",
+      "value": "TBD \u2014 $24,402.50 budgeted",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10ctofvtq",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Countertops",
+      "item": "All countertops",
+      "value": "TBD \u2014 $30,000 allowance",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10co1y74l",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Cabinets",
+      "item": "All cabinetry",
+      "value": "TBD \u2014 $35,000 allowance",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10c9389cf",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Tile",
+      "item": "Master shower tile",
+      "value": "TBD \u2014 $2,000-$2,500 allowance (We Tile Everything ROC 346630)",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10ccblpp3",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "category": "Plumbing",
+      "item": "Shower valves",
+      "value": "Delta R10000 (provided by San Tan Plumbing x4)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cwjo1c5",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Cabinets",
+      "item": "Kitchen cabinets",
+      "value": "Canyon Creek Katana \u2014 Caravel Recessed, Maple/MDF, Ivory Paint \u2014 $24,201 (Dwelling Cabinetry)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cvh650x",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Cabinets",
+      "item": "Butler's Pantry cabinets",
+      "value": "Canyon Creek Katana \u2014 Caravel Recessed, Maple/MDF, White Paint \u2014 $11,987 (Dwelling Cabinetry)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cd1ay24",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Cabinets",
+      "item": "Laundry cabinets",
+      "value": "Canyon Creek Katana \u2014 Pallanza Recessed, Alder, Cocoa Stain/Sage Paint \u2014 $6,433 (Dwelling Cabinetry)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cxmrmz8",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Cabinets",
+      "item": "Master bath cabinets",
+      "value": "Canyon Creek Katana \u2014 Caravel Recessed, Maple/MDF, White Paint \u2014 $4,114 (Dwelling Cabinetry)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cl1u86i",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Windows",
+      "item": "All windows",
+      "value": "Milgard V250, Black ext/int, SunCoatMAX Low-E, Argon \u2014 $13,506.10 (ABS)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19e9660a10cpn3k4g",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Roofing",
+      "item": "Roof type",
+      "value": "Deciding: Tile $22,140 vs Shingle $17,856 (All About Roofing)",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10ceh11sw",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Exterior",
+      "item": "Stucco finish",
+      "value": "Deciding: Monterrey $12,900 / Sandblast $14,700 / Sandfinish $9,800 (Silverstone Stucco)",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10cqg9rej",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Doors",
+      "item": "Great room bifold door",
+      "value": "Phoenix Folding Door 10x8 DOL, 4 panel \u2014 $7,594.79",
+      "status": "pending"
+    },
+    {
+      "id": "19e9660a10c74qq20",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10c6vva6v",
+      "category": "Plumbing",
+      "item": "Water source",
+      "value": "Granillo Construction \u2014 460ft well, 2500 gal tank, 1.5HP pump \u2014 $44,000",
+      "status": "confirmed"
+    }
+  ],
+  "daily_logs": [
+    {
+      "id": "19e9660a10cd3yzzh",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "date": "2026-05-01",
+      "weather": "Clear, 92\u00b0F",
+      "crew": "San Tan Plumbing crew",
+      "progress": "Plumbing soil rough-in complete. Draw 1 ($15,000) paid \u2014 Invoice 33448.",
+      "issues": "",
+      "photos": []
+    },
+    {
+      "id": "19e9660a10cncmuom",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "date": "2026-05-04",
+      "weather": "Clear, 95\u00b0F",
+      "crew": "Delivery",
+      "progress": "Sill plate EPDM gaskets delivered from Conservation Technology \u2014 6 rolls.",
+      "issues": "",
+      "photos": []
+    },
+    {
+      "id": "19e9660a10cbbqirc",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cg7nbjo",
+      "date": "2026-05-05",
+      "weather": "Clear, 97\u00b0F",
+      "crew": "Hunter",
+      "progress": "Front door ordered from Grand Entry Doors \u2014 Miranda 6 Lite Arch, Mahogany. Invoice paid ($5,600). Lead time ~6 weeks.",
+      "issues": "",
+      "photos": []
+    },
+    {
+      "id": "19e9660a10c5avbv6",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "date": "2026-01-24",
+      "weather": "Clear, 70\u00b0F",
+      "crew": "Hunter",
+      "progress": "Invoice 205 issued and paid \u2014 Consulting Fee ($5,000) + Earthwork 50% down ($10,500). Total: $15,500.",
+      "issues": "",
+      "photos": []
+    },
+    {
+      "id": "19e9660a10c9q54nn",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "projectId": "19e9660a10cdiombr",
+      "date": "2026-02-16",
+      "weather": "Clear, 74\u00b0F",
+      "crew": "Hunter",
+      "progress": "Invoice 206 issued and paid \u2014 Consulting Fee ($5,000) + Earthwork balance ($10,500). Total: $15,500.",
+      "issues": "",
+      "photos": []
+    }
+  ],
+  "activity": [
+    {
+      "id": "19e9660a10c84am98",
+      "time": "2026-06-04T11:00:00.000Z",
+      "text": "All project data imported from MILLHOUSE | Projects folder"
+    },
+    {
+      "id": "19e9660a10cwld9kt",
+      "time": "2026-06-04T10:55:00.000Z",
+      "text": "Dillenburg: 6 paid invoices recorded \u2014 $47,869 total spent"
+    },
+    {
+      "id": "19e9660a10cjaxccr",
+      "time": "2026-06-04T10:54:00.000Z",
+      "text": "Fairbank: all bids loaded \u2014 estimate $729,000, active bidding phase"
+    },
+    {
+      "id": "19e9660a10cvsioky",
+      "time": "2026-06-04T10:53:00.000Z",
+      "text": "Henley: 2 invoices recorded \u2014 $31,000 spent. 3 iCloud files need download."
+    },
+    {
+      "id": "19e9660a10co6dyuv",
+      "time": "2026-05-15T09:00:00.000Z",
+      "text": "Dillenburg: Canopy bid approved \u2014 All About Roofing $33,993 (CO #7 pending)",
+      "projectId": "19e9660a10cg7nbjo"
+    },
+    {
+      "id": "19e9660a10clnnjww",
+      "time": "2026-05-13T14:00:00.000Z",
+      "text": "Dillenburg: Exterior doors invoiced \u2014 ABS $7,120.60 + Discount Door $1,747.52",
+      "projectId": "19e9660a10cg7nbjo"
+    },
+    {
+      "id": "19e9660a10c1bp6yv",
+      "time": "2026-05-05T10:00:00.000Z",
+      "text": "Dillenburg: Grand Entry Door ordered \u2014 $5,600 paid",
+      "projectId": "19e9660a10cg7nbjo"
+    },
+    {
+      "id": "19e9660a10c551jtq",
+      "time": "2026-05-01T08:00:00.000Z",
+      "text": "Dillenburg: San Tan Plumbing Draw 1 paid \u2014 $15,000",
+      "projectId": "19e9660a10cg7nbjo"
+    },
+    {
+      "id": "19e9660a10c8vekai",
+      "time": "2026-02-16T09:00:00.000Z",
+      "text": "Henley: Invoice 206 paid \u2014 $15,500",
+      "projectId": "19e9660a10cdiombr"
+    },
+    {
+      "id": "19e9660a10co6k1jv",
+      "time": "2026-01-24T09:00:00.000Z",
+      "text": "Henley: Invoice 205 paid \u2014 $15,500",
+      "projectId": "19e9660a10cdiombr"
+    }
+  ],
+  "training_jobs": [
+    {
+      "id": "19e9660a10cv1bu85",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "label": "Dillenburg \u2014 Queen Creek 2-story Premium (2026)",
+      "sqft": 3869,
+      "specLevel": "premium",
+      "stories": 2,
+      "lotType": "acreage",
+      "features": [
+        "detached_garage"
+      ],
+      "totalCost": 662938.4,
+      "breakdown": {
+        "site": 26700,
+        "foundation": 38293,
+        "framing": 81433,
+        "roofing": 33993,
+        "windows": 25657,
+        "electrical": 37819,
+        "plumbing": 34925,
+        "hvac": 29500,
+        "insulation": 14538,
+        "drywall": 31646,
+        "flooring": 24403,
+        "tile": 23700,
+        "cabinets": 35000,
+        "countertops": 30000,
+        "paint": 31900,
+        "exterior": 48039,
+        "gc": 55392
+      }
+    },
+    {
+      "id": "19e9660a10cxts4zd",
+      "createdAt": "2026-06-04T12:00:00.000Z",
+      "updatedAt": "2026-06-04T12:00:00.000Z",
+      "label": "Fairbank \u2014 Eloy Acreage Premium (2026)",
+      "sqft": 3903,
+      "specLevel": "premium",
+      "stories": 1,
+      "lotType": "acreage",
+      "features": [
+        "covered_patio"
+      ],
+      "totalCost": 595797.3,
+      "breakdown": {
+        "site": 57931,
+        "foundation": 31503,
+        "framing": 74206,
+        "roofing": 22140,
+        "windows": 13506,
+        "electrical": 16813,
+        "plumbing": 26980,
+        "hvac": 15840,
+        "insulation": 8616,
+        "drywall": 27319,
+        "flooring": 16250,
+        "tile": 14050,
+        "cabinets": 51557,
+        "countertops": 10000,
+        "paint": 18627,
+        "exterior": 24500,
+        "gc": 62159
+      }
+    }
+  ],
+  "settings": {
+    "companyName": "Millhouse Built",
+    "ownerName": "Hunter Kelley",
+    "phone": "602.901.6044",
+    "email": "hunter@millhousebuilt.com",
+    "roc": "ROC 365485",
+    "taxRate": 0,
+    "defaultMargin": 0,
+    "defaultOverhead": 8,
+    "businessEntity": "Hunter Development, LLC",
+    "businessPhone": "520-840-5109",
+    "businessEmail": "hunter@hunter-development.com",
+    "businessROC": "ROC 358733",
+    "businessEIN": "33-5014163",
+    "businessAddress": "11293 N Thunder Mountain Rd, Coolidge, AZ 85128"
+  },
+  "estimates": []
+}

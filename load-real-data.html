@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Millhouse — Load Real Project Data</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fffaf2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #fdfaf6;
+      border: 1px solid #ede0cc;
+      border-radius: 14px;
+      padding: 48px 40px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(46,31,14,.08);
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      letter-spacing: .15em;
+      color: #2e1f0e;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #2e1f0e;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: .85rem;
+      color: #8a7a6a;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .summary {
+      background: #f5ede0;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: .82rem;
+      border-bottom: 1px solid #ede0cc;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { color: #8a7a6a; }
+    .summary-val { font-weight: 500; color: #2e1f0e; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 24px;
+      background: #2e1f0e;
+      color: #fffaf2;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .18s;
+      margin-bottom: 10px;
+    }
+    .btn:hover { background: #5a3e28; }
+    .btn:disabled { background: #b5a898; cursor: not-allowed; }
+    .btn-secondary {
+      background: transparent;
+      color: #5a3e28;
+      border: 1px solid #d9c9b0;
+      font-size: .82rem;
+      padding: 10px 24px;
+    }
+    .btn-secondary:hover { background: #f5ede0; }
+    #status {
+      margin-top: 20px;
+      font-size: .82rem;
+      color: #4a7c59;
+      min-height: 20px;
+    }
+    #status.error { color: #8b3a2a; }
+    .warning {
+      background: #fef6e4;
+      border: 1px solid #e8c47a;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: .78rem;
+      color: #c47a1a;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .check { color: #4a7c59; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">MILLHOUSE</div>
+  <h1>Load Your Real Data</h1>
+  <p>This will replace the sample data in the app with your actual project information extracted from your MILLHOUSE Projects folder.</p>
+
+  <div class="summary">
+    <div class="summary-row"><span class="summary-label">Projects</span><span class="summary-val">Dillenburg · Fairbank · Henley</span></div>
+    <div class="summary-row"><span class="summary-label">Clients</span><span class="summary-val">3 real clients</span></div>
+    <div class="summary-row"><span class="summary-label">Subs & Trades</span><span class="summary-val">19 real contractors</span></div>
+    <div class="summary-row"><span class="summary-label">Invoices / COs</span><span class="summary-val">9 recorded transactions</span></div>
+    <div class="summary-row"><span class="summary-label">Selections</span><span class="summary-val">20 items across all projects</span></div>
+    <div class="summary-row"><span class="summary-label">Tasks</span><span class="summary-val">25 open & completed tasks</span></div>
+    <div class="summary-row"><span class="summary-label">AI Training Jobs</span><span class="summary-val">Dillenburg + Fairbank real cost data</span></div>
+  </div>
+
+  <div class="warning">
+    ⚠ This will clear existing app data and replace it with your real project data. If you've already added anything to the app you want to keep, export it first from Settings → Export JSON.
+  </div>
+
+  <button class="btn" id="load-btn" onclick="loadData()">Load Real Project Data</button>
+  <a href="index.html"><button class="btn btn-secondary">Cancel — Back to App</button></a>
+  <div id="status"></div>
+</div>
+
+<script>
+async function loadData() {
+  const btn = document.getElementById('load-btn');
+  const status = document.getElementById('status');
+  btn.disabled = true;
+  btn.textContent = 'Loading…';
+  status.className = '';
+  status.textContent = 'Fetching data file…';
+
+  try {
+    const res = await fetch('millhouse_real_data.json');
+    if (!res.ok) throw new Error('Could not load data file. Make sure millhouse_real_data.json is in the same folder.');
+    const data = await res.json();
+
+    status.textContent = 'Clearing existing data…';
+    const prefix = 'mhb_';
+    Object.keys(localStorage).filter(k => k.startsWith(prefix)).forEach(k => localStorage.removeItem(k));
+
+    status.textContent = 'Writing project data…';
+    const storeMap = {
+      clients:       'clients',
+      projects:      'projects',
+      subs:          'subs',
+      cos:           'cos',
+      tasks:         'tasks',
+      selections:    'selections',
+      daily_logs:    'daily_logs',
+      activity:      'activity',
+      training_jobs: 'training_jobs',
+      estimates:     'estimates',
+    };
+
+    Object.entries(storeMap).forEach(([key, store]) => {
+      if (data[key] !== undefined) {
+        localStorage.setItem('mhb_' + store, JSON.stringify(data[key]));
+      }
+    });
+
+    if (data.settings) {
+      localStorage.setItem('mhb_settings', JSON.stringify(data.settings));
+    }
+
+    const counts = Object.entries(storeMap)
+      .map(([k]) => data[k]?.length || 0)
+      .reduce((a, b) => a + b, 0);
+
+    status.className = 'check';
+    status.innerHTML = `✓ ${counts} records loaded successfully. Redirecting to app…`;
+    btn.textContent = 'Done ✓';
+
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 1800);
+
+  } catch (err) {
+    status.className = 'error';
+    status.textContent = 'Error: ' + err.message;
+    btn.disabled = false;
+    btn.textContent = 'Try Again';
+  }
+}
+</script>
+</body>
+</html>

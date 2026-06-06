@@ -108,18 +108,18 @@ const EstimatorEngine = (() => {
     // Add lot type adjustment
     baseCost += LOT_ADJUSTMENTS[lotType] || 0;
 
-    // Add features
+    // Add features (tracked separately — NOT included in constructionCost base)
     const featureBreakdown = features.map(f => ({
       key: f,
       ...FEATURE_COSTS[f],
     })).filter(f => f.cost);
     const featureTotal = featureBreakdown.reduce((s, f) => s + f.cost, 0);
 
-    const constructionCost = baseCost + featureTotal;
+    // constructionCost = base trades only (features shown separately below)
+    const constructionCost = baseCost;
 
-    // Category breakdown
+    // Category breakdown normalized to base trades only
     const breakdown = CATEGORIES.map(cat => {
-      // If we have good training data with this category, use learned weights
       let weight = cat.baseWeight;
       if (similar.length >= 1 && similar[0].breakdown && similar[0].breakdown[cat.key]) {
         const trainedWeight = similar[0].breakdown[cat.key] / similar[0].totalCost;
@@ -134,23 +134,31 @@ const EstimatorEngine = (() => {
       };
     });
 
-    // Normalize breakdown to match base cost
+    // Normalize so breakdown sums exactly to constructionCost
     const breakdownTotal = breakdown.reduce((s, c) => s + c.amount, 0);
     const normalizedBreakdown = breakdown.map(c => ({
       ...c,
       amount: Math.round(c.amount * (constructionCost / breakdownTotal)),
     }));
 
-    // Add overhead & margin
-    const overheadAmt = Math.round(constructionCost * (overhead / 100));
-    const subtotal    = constructionCost + overheadAmt;
-    const marginAmt   = Math.round(subtotal * (margin / 100));
+    // Total hard cost = base trades + features
+    const hardCostTotal = constructionCost + featureTotal;
+
+    // Overhead on full hard cost; margin as true markup (% of cost)
+    const overheadAmt = Math.round(hardCostTotal * (overhead / 100));
+    const subtotal    = hardCostTotal + overheadAmt;
+    // Margin as % of revenue (gross margin), not % of cost (markup)
+    // If margin = 18%: contract = subtotal / (1 - 0.18)
+    const marginAmt   = margin > 0
+      ? Math.round(subtotal * margin / (100 - margin))
+      : 0;
     const total       = subtotal + marginAmt;
 
     const sqftCost = Math.round(total / sqft);
 
     return {
-      constructionCost,
+      constructionCost,  // base trades only
+      hardCostTotal,     // base + features
       featureBreakdown,
       featureTotal,
       breakdown: normalizedBreakdown,

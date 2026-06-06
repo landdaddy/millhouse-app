@@ -185,4 +185,5 @@ function advancePhase(projectId, nextPhaseKey) {
   closeModal();
   toast(`Advanced to ${phaseLabel(nextPhaseKey)}`);
   renderSchedule();
+  requestAnimationFrame(initSchedulePhases);
 }

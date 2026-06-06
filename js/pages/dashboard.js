@@ -53,11 +53,26 @@ function renderDashboard() {
     return exp < soon;
   }).length;
 
+  // Payables
+  const allInvoices   = typeof InvoiceDB !== 'undefined' ? InvoiceDB.list() : [];
+  const overdueInvs   = allInvoices.filter(i => i.status !== 'paid' && i.status !== 'voided' && i.dueDate && new Date(i.dueDate + 'T00:00:00') < todayStart);
+  const unpaidInvTotal = allInvoices.filter(i => i.status === 'approved' || i.status === 'received').reduce((s,i) => s + (i.amount||0), 0);
+
   // --- Alert bar ---
   const alerts = [];
-  if (overdue.length > 0)  alerts.push(`<div class="dash-alert dash-alert-red" onclick="document.getElementById('task-anchor').scrollIntoView({behavior:'smooth'})">
+  if (overdue.length > 0)  alerts.push(`<div class="dash-alert dash-alert-red" onclick="document.getElementById('task-anchor').scrollIntoView({behavior:'smooth'})" style="cursor:pointer;">
     <span class="dash-alert-dot" style="background:#ef4444;"></span>
     <strong>${overdue.length} overdue task${overdue.length > 1 ? 's' : ''}</strong>
+  </div>`);
+  if (overdueInvs.length > 0) alerts.push(`<div class="dash-alert dash-alert-red" onclick="App.nav('invoices')" style="cursor:pointer;">
+    <span class="dash-alert-dot" style="background:#ef4444;"></span>
+    <strong>${overdueInvs.length} overdue invoice${overdueInvs.length > 1 ? 's' : ''}</strong> — ${fmt$(overdueInvs.reduce((s,i)=>s+(i.amount||0),0),true)} past due
+    <span style="opacity:.6;font-size:.72rem;margin-left:4px;">→ Invoices</span>
+  </div>`);
+  if (unpaidInvTotal > 0) alerts.push(`<div class="dash-alert dash-alert-amber" onclick="App.nav('invoices')" style="cursor:pointer;">
+    <span class="dash-alert-dot" style="background:#f59e0b;"></span>
+    <strong>${fmt$(unpaidInvTotal,true)} in outstanding payables</strong>
+    <span style="opacity:.6;font-size:.72rem;margin-left:4px;">→ Invoices</span>
   </div>`);
   if (noBidCount > 0) alerts.push(`<div class="dash-alert dash-alert-amber" onclick="App.nav('bids')" style="cursor:pointer;">
     <span class="dash-alert-dot" style="background:#f59e0b;"></span>
@@ -107,10 +122,11 @@ function renderDashboard() {
   const html = `
     <div class="page-header">
       <div>
-        <h1 class="page-title">${greeting()}, Hunter.</h1>
+        <h1 class="page-title">${greeting()}, ${(DB.settings.get().ownerName||'Hunter').split(' ')[0]}.</h1>
         <p class="page-subtitle">${new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' })}</p>
       </div>
       <div class="page-actions">
+        <button class="btn btn-ghost" onclick="openQuickDailyLogModal()" title="Log today's field notes">📋 Log Today</button>
         <button class="btn btn-secondary" onclick="openQuickAddTaskModal()">+ Task</button>
         <button class="btn btn-primary" onclick="App.nav('projects');setTimeout(openNewProjectModal,50)">+ Project</button>
       </div>
@@ -143,65 +159,76 @@ function renderDashboard() {
     </div>
 
     <!-- Alert Bar -->
-    ${alerts.length > 0 ? `<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">${alerts.join('')}</div>` : ''}
+    ${alerts.length > 0 ? `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">${alerts.join('')}</div>` : ''}
 
-    <!-- TASK COMMAND CENTER -->
-    <div class="card mb-24" id="task-anchor">
-      <div class="card-header">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="card-title">Tasks</span>
-          ${overdue.length > 0 ? `<span class="badge badge-red">${overdue.length} overdue</span>` : ''}
-          ${thisWeek.length > 0 && overdue.length === 0 ? `<span class="badge badge-yellow">${thisWeek.length} this week</span>` : ''}
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="text-small text-muted">${openTasks.length} open</span>
-          <button class="btn btn-primary btn-sm" onclick="openQuickAddTaskModal()">+ Add</button>
-        </div>
-      </div>
-      <div style="max-height:540px;overflow-y:auto;">
-        ${openTasks.length === 0
-          ? `<div class="empty-state" style="padding:48px;"><div class="empty-state-title">All clear.</div><p>No open tasks across any project.</p></div>`
-          : `${taskBucket('Overdue', overdue, '#dc2626', '🔴')}
-             ${taskBucket('Due This Week', thisWeek, '#d97706', '⚡')}
-             ${taskBucket('Upcoming', upcoming, 'var(--stone)', '📋')}`
-        }
-      </div>
-      ${openTasks.length > 0 ? `
-        <div style="padding:10px 20px;border-top:1px solid var(--cream-dark);display:flex;justify-content:flex-end;">
-          <button class="btn btn-ghost btn-sm" onclick="App.nav('projects')">View all by project →</button>
-        </div>` : ''}
-    </div>
+    <!-- Builds + Tasks: two compact cards -->
+    <div class="grid-2" style="align-items:start;">
 
-    <!-- Active Builds + Activity -->
-    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start;">
-      <div>
-        <div class="section-label">Active Builds</div>
-        <div class="grid-2">
+      <!-- Active Builds -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Active Builds</span>
+          <button class="btn btn-ghost btn-sm" onclick="App.nav('projects')">View all →</button>
+        </div>
+        <div style="padding:0;">
           ${active.length === 0
-            ? `<div class="card"><div class="empty-state"><div class="empty-state-title">No active projects</div>
-               <button class="btn btn-primary" onclick="App.nav('projects');setTimeout(openNewProjectModal,50)">New Project</button>
-               </div></div>`
-            : active.map(p => projectSummaryCard(p)).join('')
+            ? `<div class="empty-state" style="padding:32px;">
+                <div class="empty-state-title">No active builds</div>
+                <button class="btn btn-primary btn-sm mt-8" onclick="App.nav('projects');setTimeout(openNewProjectModal,50)">New Project</button>
+               </div>`
+            : active.map(p => {
+                const pPct = phasePct(p.phase);
+                const client = p.clientId ? DB.clients.get(p.clientId) : null;
+                return `
+                  <div onclick="App.openProject('${p.id}')" style="padding:14px 18px;border-bottom:1px solid var(--cream-dark);cursor:pointer;transition:background .15s;" onmouseover="this.style.background='var(--cream-dark)'" onmouseout="this.style.background=''">
+                    <div class="flex-between mb-4">
+                      <div style="font-weight:500;color:var(--brown);font-size:.88rem;">${esc(p.name.split('—')[0].trim())}</div>
+                      <span class="badge badge-stone" style="font-size:.62rem;">${phaseLabel(p.phase)}</span>
+                    </div>
+                    ${client ? `<div class="text-small text-muted mb-6">${esc(client.name)}</div>` : ''}
+                    <div class="progress-wrap"><div class="progress-bar" style="width:${pPct}%"></div></div>
+                    <div class="flex-between mt-4">
+                      <span class="text-small text-muted">${pPct}% complete</span>
+                      <span class="text-small text-muted">${fmt$(p.contractAmount, true)}</span>
+                    </div>
+                  </div>`;
+              }).join('')
           }
         </div>
       </div>
 
-      <div class="card" style="min-width:0;">
-        <div class="card-header"><span class="card-title">Activity</span></div>
-        <div class="card-body" style="padding:12px 20px;">
-          ${activity.length === 0
-            ? `<div class="empty-state" style="padding:20px 0;"><p>No activity yet.</p></div>`
-            : activity.map(a => `
-                <div class="activity-item">
-                  <div class="activity-dot"></div>
-                  <div>
-                    <div class="activity-text">${esc(a.text)}</div>
-                    <div class="activity-time">${fmtTimeAgo(a.time)}</div>
-                  </div>
-                </div>`).join('')
+      <!-- Next Up (top tasks) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Next Up</span>
+          <button class="btn btn-primary btn-sm" onclick="openQuickAddTaskModal()">+ Task</button>
+        </div>
+        <div style="padding:0;">
+          ${openTasks.length === 0
+            ? `<div class="empty-state" style="padding:32px;"><div class="empty-state-title">All clear.</div><p>No open tasks.</p></div>`
+            : [...overdue, ...thisWeek, ...upcoming].slice(0, 6).map(t => {
+                const proj    = t.projectId ? DB.projects.get(t.projectId) : null;
+                const urg     = urgency(t);
+                const dotColor = urg === 'overdue' ? 'var(--danger)' : urg === 'week' ? 'var(--warning)' : 'var(--stone-light)';
+                return `
+                  <div class="checklist-item" style="padding:11px 18px;border-bottom:1px solid var(--cream-dark);">
+                    <input type="checkbox" class="checklist-cb" onchange="toggleTask('${t.id}',this.checked)">
+                    <div style="width:7px;height:7px;border-radius:50%;background:${dotColor};flex-shrink:0;margin-top:6px;"></div>
+                    <div class="flex-1">
+                      <div class="checklist-text" style="font-size:.83rem;">${esc(t.text)}</div>
+                      ${proj ? `<div class="text-small text-muted mt-2">${esc(proj.name.split('—')[0].trim())}</div>` : ''}
+                    </div>
+                    <div class="text-small" style="color:${dotColor};flex-shrink:0;">${fmtDateShort(t.due)||'—'}</div>
+                  </div>`;
+              }).join('')
           }
+          ${openTasks.length > 6 ? `
+            <div style="padding:10px 18px;text-align:right;">
+              <button class="btn btn-ghost btn-sm" onclick="App.nav('projects')">+${openTasks.length - 6} more →</button>
+            </div>` : ''}
         </div>
       </div>
+
     </div>
   `;
 
@@ -312,6 +339,53 @@ function saveQuickTask() {
   closeModal();
   renderDashboard();
   toast('Task added');
+}
+
+/* ----------------------------------------------------------------
+   Quick Daily Log from Dashboard
+---------------------------------------------------------------- */
+function openQuickDailyLogModal() {
+  const active = DB.projects.list().filter(p => p.status === 'active');
+  const today  = new Date().toISOString().split('T')[0];
+  openModal('Log Today', `
+    <div class="form-group">
+      <label>Project</label>
+      <select id="ql-project">
+        <option value="">Select project…</option>
+        ${active.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-row form-row-2">
+      <div class="form-group"><label>Date</label><input type="date" id="ql-date" value="${today}"></div>
+      <div class="form-group"><label>Weather</label><input type="text" id="ql-weather" placeholder="Clear, 98°F"></div>
+    </div>
+    <div class="form-group"><label>Crew on Site</label><input type="text" id="ql-crew" placeholder="e.g. 6 framers"></div>
+    <div class="form-group"><label>Progress</label><textarea id="ql-progress" rows="3" placeholder="What got done today?"></textarea></div>
+    <div class="form-group"><label>Issues / Delays</label><textarea id="ql-issues" rows="2" placeholder="Any problems or delays…"></textarea></div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveQuickDailyLog()">Save Log</button>
+  `);
+}
+
+function saveQuickDailyLog() {
+  const projectId = document.getElementById('ql-project')?.value;
+  const progress  = document.getElementById('ql-progress')?.value?.trim();
+  if (!projectId) { toast('Select a project', 'error'); return; }
+  if (!progress)  { toast('Add progress notes', 'error'); return; }
+  DB.dailyLogs.add({
+    projectId,
+    date:     document.getElementById('ql-date')?.value || new Date().toISOString().split('T')[0],
+    weather:  document.getElementById('ql-weather')?.value?.trim(),
+    crew:     document.getElementById('ql-crew')?.value?.trim(),
+    progress,
+    issues:   document.getElementById('ql-issues')?.value?.trim(),
+  });
+  const proj = DB.projects.get(projectId);
+  DB.activity.add({ text: `Daily log added: ${proj?.name || ''}`, projectId });
+  closeModal();
+  renderDashboard();
+  toast('Log saved');
 }
 
 /* ----------------------------------------------------------------

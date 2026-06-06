@@ -28,6 +28,9 @@ function renderSettings() {
             <div class="form-group"><label>Phone</label><input type="tel" id="set-phone" value="${esc(s.phone||'')}"></div>
             <div class="form-group"><label>Email</label><input type="email" id="set-email" value="${esc(s.email||'')}"></div>
           </div>
+          <div class="form-group"><label>Business Entity</label>
+            <input type="text" id="set-entity" value="${esc(s.businessEntity||'')}">
+          </div>
           <div class="form-group"><label>ROC License</label>
             <input type="text" id="set-roc" value="${esc(s.roc||'')}">
           </div>
@@ -101,15 +104,26 @@ function renderSettings() {
 }
 
 function saveSettings() {
+  // Capture current base rates into settings so they persist
+  const baseRates = {};
+  Object.keys(EstimatorEngine.AZ_BASE_SQFT).forEach(level => {
+    const el = document.getElementById('base-' + level);
+    if (el) baseRates[level] = parseFloat(el.value) || EstimatorEngine.AZ_BASE_SQFT[level];
+  });
+
   DB.settings.patch({
     companyName:    document.getElementById('set-company')?.value?.trim(),
     ownerName:      document.getElementById('set-owner')?.value?.trim(),
+    businessEntity: document.getElementById('set-entity')?.value?.trim(),
     phone:          document.getElementById('set-phone')?.value?.trim(),
     email:          document.getElementById('set-email')?.value?.trim(),
     roc:            document.getElementById('set-roc')?.value?.trim(),
     defaultOverhead: parseInt(document.getElementById('set-overhead')?.value) || 12,
     defaultMargin:   parseInt(document.getElementById('set-margin')?.value) || 18,
+    baseRates,
   });
+  // Apply immediately
+  Object.assign(EstimatorEngine.AZ_BASE_SQFT, baseRates);
   toast('Settings saved', 'success');
 }
 
@@ -117,8 +131,16 @@ function updateBaseRate(level, val) {
   EstimatorEngine.AZ_BASE_SQFT[level] = parseFloat(val) || 0;
 }
 
+// Load persisted base rates on init
+function loadPersistedBaseRates() {
+  const s = DB.settings.get();
+  if (s.baseRates) Object.assign(EstimatorEngine.AZ_BASE_SQFT, s.baseRates);
+}
+
 function exportData() {
-  const keys = ['projects','clients','estimates','training_jobs','cos','daily_logs','tasks','selections','subs','settings','activity'];
+  // Include ALL stores — invoices, bids, bid_packages are localStorage-direct stores
+  const keys = ['projects','clients','estimates','training_jobs','cos','daily_logs','tasks',
+                 'selections','subs','settings','activity','invoices','bid_packages','bids'];
   const data = {};
   keys.forEach(k => {
     const raw = localStorage.getItem('mhb_' + k);

@@ -163,14 +163,16 @@ const DB = (() => {
 })();
 
 const DEFAULT_SETTINGS = {
-  companyName: 'Millhouse Built',
-  ownerName: 'Hunter Kelley',
-  phone: '602.901.6044',
-  email: 'hello@millhousebuilt.com',
-  roc: 'ROC 365485',
-  taxRate: 0,
-  defaultMargin: 18,
+  companyName:    'Millhouse Built',
+  ownerName:      'Hunter Kelley',
+  businessEntity: 'Hunter Development, LLC',
+  phone:          '602.901.6044',
+  email:          'hello@millhousebuilt.com',
+  roc:            'ROC 365485',
+  taxRate:        0,
+  defaultMargin:  18,
   defaultOverhead: 12,
+  baseRates:      null,  // persisted AZ_BASE_SQFT overrides
 };
 
 // Seed sample data on first run

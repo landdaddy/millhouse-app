@@ -45,14 +45,14 @@ function renderClientsList(clients, projects) {
       ${clients.map(c => {
         const clientProjects = projects.filter(p => p.clientId === c.id);
         return `
-          <div class="card" style="cursor:pointer;" onclick="openClientModal('${c.id}')">
+          <div class="card" style="cursor:pointer;" onclick="openClientPortal('${c.id}')">
             <div class="card-body">
               <div class="flex-between mb-8">
                 <div style="width:40px;height:40px;background:var(--sand);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:1.1rem;color:var(--brown);">
                   ${(c.name||'?').charAt(0)}
                 </div>
-                <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openClientPortal('${c.id}')">
-                  Client Portal
+                <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openClientModal('${c.id}')">
+                  Edit
                 </button>
               </div>
               <div style="font-weight:600;color:var(--brown);margin-bottom:4px;">${esc(c.name)}</div>

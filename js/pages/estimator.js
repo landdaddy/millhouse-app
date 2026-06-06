@@ -635,9 +635,9 @@ function renderEstimateResults(r) {
         ${featsHtml}
 
         <div class="divider"></div>
-        <div class="category-row"><span class="category-name text-muted">Construction Subtotal</span><span class="category-amount">${fmt$(r.constructionCost + r.featureTotal)}</span></div>
+        <div class="category-row"><span class="category-name text-muted">Hard Cost Subtotal</span><span class="category-amount">${fmt$(r.hardCostTotal)}</span></div>
         ${r.params.overhead > 0 ? `<div class="category-row"><span class="category-name text-muted">Overhead (${r.params.overhead}%)</span><span class="category-amount">${fmt$(r.overhead)}</span></div>` : ''}
-        ${r.params.margin > 0   ? `<div class="category-row"><span class="category-name text-muted">Margin (${r.params.margin}%)</span><span class="category-amount">${fmt$(r.margin)}</span></div>` : ''}
+        ${r.params.margin > 0   ? `<div class="category-row"><span class="category-name text-muted">Gross Margin (${r.params.margin}%)</span><span class="category-amount">${fmt$(r.margin)}</span></div>` : ''}
         <div class="category-row" style="border-top:2px solid var(--sand);margin-top:4px;padding-top:12px;">
           <span style="font-weight:600;color:var(--brown);">Total</span>
           <span style="font-weight:700;font-size:1.05rem;color:var(--brown);">${fmt$(r.total)}</span>
@@ -692,8 +692,9 @@ function exportEstimatePDF() {
       ${r.breakdown.map(c=>`<tr><td>${c.label}</td><td style="text-align:right;">${fmt$(c.amount)}</td><td style="text-align:right;color:#8a7a6a;">${Math.round((c.amount/r.constructionCost)*100)}%</td></tr>`).join('')}
       ${r.featureBreakdown.map(f=>`<tr><td>${f.label}</td><td style="text-align:right;">${fmt$(f.cost)}</td><td style="text-align:right;color:#8a7a6a;">—</td></tr>`).join('')}
       <tr><td colspan="3" style="padding-top:8px;"></td></tr>
+      <tr><td>Hard Cost Subtotal</td><td style="text-align:right;font-weight:500;">${fmt$(r.hardCostTotal)}</td><td></td></tr>
       ${r.params.overhead > 0 ? `<tr><td>Overhead (${r.params.overhead}%)</td><td style="text-align:right;">${fmt$(r.overhead)}</td><td></td></tr>` : ''}
-      ${r.params.margin  > 0  ? `<tr><td>Margin (${r.params.margin}%)</td><td style="text-align:right;">${fmt$(r.margin)}</td><td></td></tr>` : ''}
+      ${r.params.margin  > 0  ? `<tr><td>Gross Margin (${r.params.margin}%)</td><td style="text-align:right;">${fmt$(r.margin)}</td><td></td></tr>` : ''}
     </tbody>
     <tfoot><tr class="total-row"><td>Total</td><td style="text-align:right;">${fmt$(r.total)}</td><td></td></tr></tfoot>
   </table>

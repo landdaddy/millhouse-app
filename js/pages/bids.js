@@ -674,6 +674,18 @@ function acceptBid(bidId, packageId, projectId) {
     DB.bids.update(b.id, { status: b.id === bidId ? 'accepted' : b.status === 'accepted' ? 'submitted' : b.status });
   });
   DB.bidPackages.update(packageId, { status: 'awarded', acceptedBidId: bidId });
+
+  // Auto-wire this sub into the project's active subs list
+  if (bid.subId) {
+    const sub = DB.subs.get(bid.subId);
+    if (sub) {
+      const active = sub.activeProjects || [];
+      if (!active.includes(projectId)) {
+        DB.subs.update(bid.subId, { activeProjects: [...active, projectId] });
+      }
+    }
+  }
+
   DB.activity.add({ text: `Bid awarded: ${pkg.trade} → ${bid.subName} ${fmt$(bid.amount)}`, projectId });
   toast(`${pkg.trade} awarded to ${bid.subName}`);
   closeModal();

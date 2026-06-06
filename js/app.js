@@ -24,6 +24,7 @@ const App = (() => {
         requestAnimationFrame(initSchedulePhases);
         break;
       case 'clients':    renderClients(params.clientId || null); break;
+      case 'invoices':   renderInvoices(params.projectId || null); break;
       case 'bids':       renderBids();       break;
       case 'subs':       renderSubs();       break;
       case 'settings':   renderSettings();   break;
@@ -59,8 +60,16 @@ document.querySelectorAll('.nav-item[data-page]').forEach(item => {
   });
 });
 
+// --- Service Worker ---
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
 // --- Init ---
 document.addEventListener('DOMContentLoaded', () => {
   seedIfEmpty();
+  loadPersistedBaseRates();
   App.nav('dashboard');
 });

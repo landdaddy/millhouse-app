@@ -117,7 +117,7 @@ function renderProjectDetail(id) {
     <div class="page-header">
       <div>
         <div style="margin-bottom:6px;">
-          <button class="btn btn-ghost btn-sm" onclick="renderProjects()" style="padding:4px 8px;font-size:.75rem;">
+          <button class="btn btn-ghost btn-sm" onclick="renderProjects()" style="min-height:44px;padding:0 12px;font-size:.78rem;">
             ← All Projects
           </button>
         </div>
@@ -200,7 +200,10 @@ function renderProjectOverview(id) {
 
       <div>
         <div class="card mb-16">
-          <div class="card-header"><span class="card-title">Budget Health</span></div>
+          <div class="card-header">
+            <span class="card-title">Budget Health</span>
+            <button class="btn btn-ghost btn-sm" onclick="App.nav('invoices',{projectId:'${p.id}'})">Invoices →</button>
+          </div>
           <div class="card-body">
             <div class="flex-between mb-8">
               <span class="text-small text-muted">Spent</span>
@@ -218,7 +221,7 @@ function renderProjectOverview(id) {
 
         <div class="card">
           <div class="card-header"><span class="card-title">Client</span>
-            ${client ? `<button class="btn btn-ghost btn-sm" onclick="App.nav('clients')">View</button>` : ''}
+            ${client ? `<button class="btn btn-ghost btn-sm" onclick="App.nav('clients');setTimeout(()=>openClientPortal('${p.clientId}'),50)">View Portal</button>` : ''}
           </div>
           <div class="card-body">
             ${client ? `
@@ -588,15 +591,28 @@ function renderProjectBudget(id) {
   const revisedContract = (p.contractAmount||0) + approvedCOs;
 
   const cats = EstimatorEngine.CATEGORIES;
+  // Build budget allocation using awarded bids + invoices (real data preferred)
+  const awardedBids   = DB.bidPackages.list(id).filter(bp => bp.status === 'awarded');
+  const projectInvs   = typeof InvoiceDB !== 'undefined' ? InvoiceDB.list(id) : [];
+  const paidInvTotal  = projectInvs.filter(i => i.status === 'paid').reduce((s,i) => s + (i.amount||0), 0);
+
   const catHtml = cats.map(c => {
+    // Budget = project total × base weight (estimated allocation)
     const budget = Math.round((p.budgetTotal||0) * c.baseWeight);
-    const spent  = Math.round(budget * 0.45 * ((p.budgetSpent||0) / (p.budgetTotal||1)));
-    const pct = budget ? Math.min((spent / budget) * 100, 100) : 0;
+    // Find an awarded bid for this category if one exists
+    const matchedBid = awardedBids.find(bp => {
+      const trade = (bp.trade||'').toLowerCase();
+      return trade.includes(c.key) || (c.label||'').toLowerCase().includes(trade.split(' ')[0]);
+    });
+    const bidAmount = matchedBid ? (matchedBid.acceptedAmount || 0) : 0;
+    // Show bid amount if we have it, otherwise proportional budget note
+    const displayBudget = bidAmount || budget;
+    const pct = displayBudget ? Math.min(((bidAmount ? 0 : 0) / displayBudget) * 100, 100) : 0;
     return `
       <div class="budget-bar-row">
         <div class="budget-bar-label">${c.label}</div>
-        <div class="budget-bar-track"><div class="budget-bar-fill ${pct > 95 ? 'over' : ''}" style="width:${pct}%"></div></div>
-        <div class="budget-bar-numbers">${fmt$(spent, true)} / ${fmt$(budget, true)}</div>
+        <div class="budget-bar-track"><div class="budget-bar-fill" style="width:${pct}%"></div></div>
+        <div class="budget-bar-numbers">${bidAmount ? fmt$(bidAmount, true) : '<span style="color:var(--stone-light);font-size:.7rem;">~' + fmt$(budget, true) + '</span>'}</div>
       </div>`;
   }).join('');
 
@@ -642,7 +658,10 @@ function renderProjectBudget(id) {
     </div>
 
     <div class="card mt-16">
-      <div class="card-header"><span class="card-title">Spend by Category</span></div>
+      <div class="card-header">
+        <span class="card-title">Budget by Trade</span>
+        <span class="text-small text-muted">Bold = awarded bid · Light = estimated allocation</span>
+      </div>
       <div class="card-body">${catHtml}</div>
     </div>
   `;
